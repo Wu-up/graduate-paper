@@ -142,20 +142,32 @@
   pdfborder={0 0 0}
 }
 
-\newcommand{\scnu@titlecn}{【模板测试内容，不属于正式论文正文】论文题目}
-\newcommand{\scnu@titleen}{Template Test Title, Not Formal Thesis Text}
-\newcommand{\scnu@author}{【模板测试内容，不属于正式论文正文】作者}
-\newcommand{\scnu@studentid}{2020XXXXXX}
-\newcommand{\scnu@major}{电子信息}
-\newcommand{\scnu@direction}{三维医学图像分割}
-\newcommand{\scnu@school}{电子科学与工程学院（微电子学院）}
-\newcommand{\scnu@supervisor}{【模板测试内容，不属于正式论文正文】导师}
-\newcommand{\scnu@cosupervisor}{【模板测试内容，不属于正式论文正文】校外导师}
-\newcommand{\scnu@datecn}{二〇二六 年 六 月}
-\newcommand{\scnu@dateen}{JUNE 2026}
+% 个人信息及中英文定稿年月均由 thesis_info.tex 单独提供。
+\newcommand{\scnu@titlecn}{}
+\newcommand{\scnu@titleen}{}
+\newcommand{\scnu@author}{}
+\newcommand{\scnu@studentid}{}
+\newcommand{\scnu@major}{}
+\newcommand{\scnu@direction}{}
+\newcommand{\scnu@school}{}
+\newcommand{\scnu@supervisor}{}
+\newcommand{\scnu@cosupervisor}{}
+\newcommand{\scnu@datecn}{}
+\newcommand{\scnu@dateen}{}
 \newcommand{\scnu@classification}{}
 \newcommand{\scnu@udc}{}
 \newcommand{\scnu@secret}{公开}
+\newcommand{\scnu@authoren}{}
+\newcommand{\scnu@supervisoren}{}
+\newcommand{\scnu@majoren}{}
+\newcommand{\scnu@directionen}{}
+\newcommand{\scnu@schoolen}{}
+\newcommand{\thesisauthoren}[1]{\renewcommand{\scnu@authoren}{#1}}
+\newcommand{\supervisoren}[1]{\renewcommand{\scnu@supervisoren}{#1}}
+\newcommand{\majoren}[1]{\renewcommand{\scnu@majoren}{#1}}
+\newcommand{\researchdirectionen}[1]{\renewcommand{\scnu@directionen}{#1}}
+\newcommand{\schoolnameen}[1]{\renewcommand{\scnu@schoolen}{#1}}
+\newcommand{\coverbreak}{}
 
 \newcommand{\thesistitlecn}[1]{\renewcommand{\scnu@titlecn}{#1}}
 \newcommand{\thesistitleen}[1]{\renewcommand{\scnu@titleen}{#1}}
@@ -173,65 +185,86 @@
 \newcommand{\secretlevel}[1]{\renewcommand{\scnu@secret}{#1}}
 
 \newcommand{\makethesistitle}{%
+  \begingroup
+  % 横线及标签均在版心内。各行以实测字高排版，避免表格行距随正文放大。
+  \newcommand{\scnu@centerline}[1]{\hbox to \textwidth{\hfil##1\hfil}}%
+  \newcommand{\scnu@emptydate}{}%
+  \newcommand{\scnu@field}[2]{%
+    \lower\dimexpr2.3mm+.4pt\relax\vbox{\hbox to ##1{\hfil\vrule width0pt height5mm depth1.7mm##2\hfil}%
+          \kern.6mm\hrule height.4pt}}%
+  \newcommand{\scnu@cnrow}[2]{%
+    \scnu@centerline{\makebox[52mm][s]{##1}：\hskip2mm\scnu@field{88mm}{##2}}%
+    \kern2.4mm}%
+  \newcommand{\scnu@enrow}[2]{%
+    \scnu@centerline{\makebox[46mm][l]{\bfseries ##1}\hskip3mm%
+      \scnu@field{101mm}{##2}}\kern4mm}%
+  \newcommand{\scnu@titlerule}{\par\kern1.8mm\hrule height.4pt}%
+  \renewcommand{\coverbreak}{\scnu@titlerule\kern4mm\nointerlineskip}%
   \begin{titlepage}
-    \thispagestyle{empty}
-    \song\zihao{4}
-    \noindent 分类号：\scnu@classification\hfill 密级：\scnu@secret\par
-    \noindent UDC：\scnu@udc\hfill 学号：\scnu@studentid\par
-    \vspace*{1.0cm}
-    \centering
-    \IfFileExists{figures/title.pdf}{%
-      \includegraphics[width=0.58\textwidth]{figures/title.pdf}\par
-    }{%
-      {\hei\zihao{1} 华南师范大学\par}
-    }
-    \vspace{0.45cm}
-    {\zihao{3} South China Normal University\par}
-    \vspace{0.85cm}
-    \IfFileExists{figures/scnu.pdf}{%
-      \includegraphics[width=0.18\textwidth]{figures/scnu.pdf}\par
-      \vspace{0.65cm}
-    }{}
-    {\hei\zihao{2} 硕士学位论文\par}
-    \vspace{0.4cm}
-    {\song\zihao{4} （专业学位）\par}
-    \vspace{1.3cm}
-    {\hei\zihao{2}\scnu@titlecn\par}
-    \vspace{1.6cm}
-    \renewcommand{\arraystretch}{1.45}
-    \begin{tabular}{>{\song\zihao{4}}r>{\song\zihao{4}}p{0.48\textwidth}}
-      学位申请人： & \scnu@author \\
-      学科专业： & \scnu@major \\
-      论文研究方向： & \scnu@direction \\
-      所在学院： & \scnu@school \\
-      导师姓名及职称： & \scnu@supervisor \\
-      校外（行业）导师姓名： & \scnu@cosupervisor \\
-    \end{tabular}
-    \vfill
-    {\song\zihao{4}\scnu@datecn\par}
+    \thispagestyle{empty}%
+    \song\zihao{4}%
+    \vbox to \textheight{%
+      \offinterlineskip\kern1mm
+      \scnu@centerline{\makebox[80mm][l]{分类号：\scnu@classification}%
+                       \makebox[60mm][l]{密级：\scnu@secret}}%
+      \kern3mm
+      \scnu@centerline{\makebox[80mm][l]{UDC：\scnu@udc}%
+                       \makebox[60mm][l]{学号：\scnu@studentid}}%
+      \vfil
+      \scnu@centerline{\IfFileExists{figures/title.pdf}%
+        {\includegraphics[width=93mm]{figures/title.pdf}}%
+        {\hei\zihao{1}华南师范大学}}%
+      \kern1.8mm
+      \scnu@centerline{\zihao{3}\bfseries\itshape South China Normal University}%
+      \kern9mm
+      \scnu@centerline{\song\zihao{-0}硕\hskip.40em 士\hskip.40em 学\hskip.40em 位\hskip.40em 论\hskip.40em 文}%
+      \kern4mm
+      \scnu@centerline{\song\zihao{-2}（专业学位）}%
+      \vfil
+      \vbox{\hsize=\textwidth\centering\hei\zihao{2}%
+        \scnu@titlecn\scnu@titlerule}%
+      \vfil
+      \scnu@cnrow{学\hfill 位\hfill 申\hfill 请\hfill 人}{\scnu@author}%
+      \scnu@cnrow{学\hfill 科\hfill 专\hfill 业}{\scnu@major}%
+      \scnu@cnrow{论\hfill 文\hfill 研\hfill 究\hfill 方\hfill 向}{\scnu@direction}%
+      \scnu@cnrow{所\hfill 在\hfill 学\hfill 院}{\scnu@school}%
+      \scnu@cnrow{导\hfill 师\hfill 姓\hfill 名\hfill 及\hfill 职\hfill 称}{\scnu@supervisor}%
+      \scnu@cnrow{校外（行业）导师姓名}{\scnu@cosupervisor}%
+      \vfil
+      \scnu@centerline{\ifx\scnu@datecn\scnu@emptydate
+          \underline{\hspace{22mm}}年\quad\underline{\hspace{12mm}}月%
+        \else\scnu@datecn\fi}%
+      \kern5mm
+    }%
   \end{titlepage}
   \cleardoublepage
   \begin{titlepage}
-    \thispagestyle{empty}
-    \centering
-    {\zihao{3} South China Normal University\par}
-    \vspace{1.1cm}
-    {\zihao{2} A Dissertation Submitted for the Degree of Master\par}
-    \vspace{1.6cm}
-    {\bfseries\zihao{2}\scnu@titleen\par}
-    \vspace{1.8cm}
-    \renewcommand{\arraystretch}{1.45}
-    \begin{tabular}{>{\zihao{4}}r>{\zihao{4}}l}
-      Candidate: & \scnu@author \\
-      Supervisor: & \scnu@supervisor \\
-      Major: & \scnu@major \\
-      Research direction: & \scnu@direction \\
-      School: & \scnu@school \\
-    \end{tabular}
-    \vfill
-    {\zihao{4}\scnu@dateen\par}
+    \thispagestyle{empty}%
+    \zihao{4}%
+    \vbox to \textheight{%
+      \offinterlineskip
+      \kern20mm
+      \scnu@centerline{\zihao{2}\bfseries South China Normal University}%
+      \kern16mm
+      \scnu@centerline{\zihao{-2}\bfseries A Dissertation Submitted for the Degree of Master}%
+      \vfil
+      \vbox{\hsize=\textwidth\centering\zihao{2}\bfseries
+        \scnu@titleen\scnu@titlerule}%
+      \vfil
+      \scnu@enrow{Supervisor:}{\scnu@supervisoren}%
+      \scnu@enrow{Candidate:}{\scnu@authoren}%
+      \scnu@enrow{Major:}{\scnu@majoren}%
+      \scnu@enrow{Research direction:}{\scnu@directionen}%
+      \scnu@enrow{Department/School:}{\shortstack[c]{\scnu@schoolen}}%
+      \vfil
+      \scnu@centerline{\ifx\scnu@dateen\scnu@emptydate
+          \scnu@field{52mm}{}%
+        \else\scnu@dateen\fi}%
+      \kern16mm
+    }%
   \end{titlepage}
   \cleardoublepage
+  \endgroup
 }
 
 \fancypagestyle{scnumain}{%

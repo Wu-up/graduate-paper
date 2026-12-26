@@ -1,14 +1,33 @@
-\frontchapter{图表清单及主要符号说明表}
+\chapter*{主要符号与缩略语}
+\pdfbookmark[0]{主要符号与缩略语}{notation}
 
-【模板测试内容，不属于正式论文正文】本页用于测试主要符号说明表。正式论文中仅保留全文反复使用且确需说明的符号、缩略词、单位和术语。
-
-\begin{longtable}{>{\bfseries}p{0.18\textwidth}p{0.34\textwidth}p{0.36\textwidth}}
+\begin{longtable}{@{}p{0.19\textwidth}p{0.76\textwidth}@{}}
 \toprule
-缩写/符号 & 英文 & 中文说明 \\
+缩略语 & 含义 \\
 \midrule
-ViL & Vision-Language / Vision Long-range placeholder & 【模板测试内容】待正式确认的模型缩写 \\
-UNet & U-Net & 【模板测试内容】医学图像分割基线网络族 \\
-SSSEM & Scale-Specific Structural Evidence Modulation & 【模板测试内容】尺度维度结构信息协同模块 \\
+ACDC & 心脏自动诊断挑战赛数据集 \\
+BN & 批归一化 \\
+BTCV & 腹部多器官分割数据集 \\
+CNN & 卷积神经网络 \\
+CT & 计算机断层成像 \\
+DSC & Dice相似系数，衡量区域重叠程度 \\
+FLOPs & 浮点运算量 \\
+HD95 & 95百分位豪斯多夫距离，单位为毫米 \\
+MRI & 磁共振成像 \\
+ViL & Vision-xLSTM，视觉序列建模模块 \\
 \bottomrule
 \end{longtable}
 
+\begin{longtable}{@{}p{0.19\textwidth}p{0.76\textwidth}@{}}
+\toprule
+符号 & 第四章中的含义 \\
+\midrule
+\(D_l\)、\(D'_l\) & 第\(l\)个尺度调制前、后的解码特征 \\
+\(E_l\) & 同尺度结构证据 \\
+\(F_l\) & 第\(l\)个尺度的编码特征 \\
+\(g_l\) & 按通道作用于残差的权重向量 \\
+\(M_l(p)\) & 位置\(p\)处沿三轴的前向差分绝对值之和 \\
+\(R_l\) & 由解码特征和结构证据共同生成的残差 \\
+\(z_l\) & 拼接两路特征的空间均值得到的窗口描述向量 \\
+\bottomrule
+\end{longtable}

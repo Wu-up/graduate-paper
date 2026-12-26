@@ -1,14 +1,43 @@
-\documentclass[master,twoside]{scnuthesis}
+\documentclass[twoside]{scnuthesis}
 
 \input{frontmatter/thesis_info}
 \addbibresource{references.bib}
+\AtBeginBibliography{\setlength{\emergencystretch}{2em}}
 
+% Keep verso pages genuinely blank, including those behind the two covers.
+\makeatletter
+\renewcommand{\cleardoublepage}{%
+  \clearpage
+  \if@twoside\ifodd\c@page\else
+    \thispagestyle{empty}\null\newpage
+  \fi\fi}
+\ifdefined\SCNUreview
+  \fancypagestyle{scnumain}{%
+    \fancyhf{}
+    \fancyhead[CO]{\song\zihao{5}\scnu@titlecn}
+    \fancyhead[CE]{\song\zihao{5}硕士学位论文}
+    \fancyfoot[C]{\song\zihao{5}\thepage}
+    \renewcommand{\headrulewidth}{1.5pt}}
+\fi
+\makeatother
+\setlength{\footskip}{1.0cm}
+\newcommand{\scnutabnote}[1]{\par\smallskip\begin{minipage}{\linewidth}%
+  \song\zihao{5}\raggedright #1\par\end{minipage}}
+\renewcommand{\contentsname}{目\quad 录}
 \begin{document}
 
-\makethesistitle
-\input{frontmatter/defense_certificate}
+% review.tex uses the same chapters with a separate, non-identifying title page.
+\hypersetup{pageanchor=false}
+\pagestyle{empty}
+\ifdefined\SCNUreview
+  \input{frontmatter/review_title}
+\else
+  \makethesistitle
+  \input{frontmatter/defense_certificate}
+\fi
 
 \frontmatter
+\hypersetup{pageanchor=true}
 \pagestyle{plain}
 \input{frontmatter/abstract_cn}
 \input{frontmatter/abstract_en}
@@ -19,18 +48,26 @@
 
 \mainmatter
 \pagestyle{scnumain}
+\ctexset{chapter/pagestyle=scnumain}
 \input{chapters/ch01_introduction}
 \input{chapters/ch02_background}
 \input{chapters/ch03_vil_unet}
 \input{chapters/ch04_scale_specific}
 \input{chapters/ch05_conclusion}
 
+\cleardoublepage
+\pagestyle{plain}
+\ctexset{chapter/pagestyle=plain}
 \printbibliography[heading=bibintoc,title={参考文献}]
 
 \backmatter
-\input{backmatter/acknowledgements}
-\input{backmatter/achievements}
-\input{backmatter/ai_declaration}
-\input{backmatter/originality_declaration}
+\ifdefined\SCNUreview
+  \input{backmatter/ai_declaration}
+\else
+  \input{backmatter/acknowledgements}
+  \input{backmatter/achievements}
+  \input{backmatter/ai_declaration}
+  \input{backmatter/originality_declaration}
+\fi
 
 \end{document}

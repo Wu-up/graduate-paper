@@ -42,3 +42,8 @@ thesis.pdf
 Thumbs.db
 .vscode/
 .idea/
+
+# Local review exports and preserved source bundles
+/output/
+/*.zip
+/毕业论文-实测版-正文阅读稿.html

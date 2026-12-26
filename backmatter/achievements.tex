@@ -1,12 +1,35 @@
-\frontchapter{攻读博士/硕士学位期间取得的研究成果}
+\frontchapter{攻读硕士学位期间取得的研究成果}
 
-【模板测试内容，不属于正式论文正文】本页用于占位。正式版本应只填写已核验来源的论文、专利、项目、奖励或其他科研成果；未确认状态不得猜测。
-
-\begin{longtable}{p{0.08\textwidth}p{0.28\textwidth}p{0.24\textwidth}p{0.18\textwidth}p{0.12\textwidth}}
-\toprule
-序号 & 成果名称 & 刊物/项目/专利信息 & 状态 & 署名 \\
-\midrule
-1 & 【模板测试内容】待核验成果 & 【模板测试内容】待填 & THESIS\_PLACEHOLDER & 待核验 \\
-\bottomrule
-\end{longtable}
+% 只保留表单结构。各栏均须由作者据实填写，必要时依学院要求另附页。
+\begingroup
+  \setlength{\parindent}{0pt}
+  \song\zihao{-4}
+  \newcommand{\paperrow}{\rule[-5mm]{0pt}{16mm} & & & & & & \\ \hline}
+  \newcommand{\paperhead}[2]{\raisebox{-2.2mm}{\shortstack{#1\\#2}}}
+  \newcommand{\resultlines}{%
+    \par\nobreak\vspace{8mm}\hrule height.35pt
+    \vspace{11mm}\hrule height.35pt
+    \vspace{11mm}\hrule height.35pt}
+  {\hei 一\quad 学术论文情况\par}
+  \vspace{4mm}
+  \setlength{\tabcolsep}{2.8pt}
+  \begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{11mm}|%
+      >{\centering\arraybackslash}X|>{\centering\arraybackslash}p{23mm}|%
+      >{\centering\arraybackslash}p{18mm}|*{3}{>{\centering\arraybackslash}p{14mm}|}}
+    \hline
+    \rule[-6mm]{0pt}{18mm}序号 & 论文题目 &
+    \paperhead{刊物名称}{主办单位} &
+    \paperhead{卷、期号}{页码} & \paperhead{发表}{时间} &
+    \paperhead{论文}{等级} & \paperhead{署名}{次序} \\ \hline
+    \paperrow\paperrow\paperrow\paperrow
+  \end{tabularx}\par
+  \vspace{3mm}
+  {\song\zihao{5}注：已发表论文填卷期、年月和页码，已录用论文填已知卷期和年月，其余注明投稿状态。\par}
+  \vspace{9mm}
+  {\hei 二\quad 著作、发明专利及参加的研究项目情况\par}
+  \resultlines
+  \vspace{10mm}
+  {\hei 三\quad 所获奖项及其他科研成果情况\par}
+  \resultlines
+\endgroup
 

@@ -1,50 +1,46 @@
+% 仅供送审前排版，存档时由学院正式签章页替换，电子版使用彩色扫描件。
 \cleardoublepage
 \thispagestyle{empty}
-
-\begin{center}
-  {\hei\zihao{-2} 华南师范大学学位答辩合格证明}
-\end{center}
-
-\vspace{1.2cm}
-
-【模板测试内容，不属于正式论文正文】学位申请人\underline{\hspace{4cm}}向本硕士学位答辩委员会提交题为\underline{\hspace{7cm}}的硕士学位论文，经答辩委员会表决，本学位论文答辩合格，特此证明。
-
-\vspace{1.0cm}
-
-\begin{center}
-  {\hei\zihao{4} 硕士学位答辩委员会成员名单}
-\end{center}
-
-\vspace{0.5cm}
-
-\begin{tabularx}{\textwidth}{|X|X|X|}
-  \hline
-  【模板测试内容】姓名 & 【模板测试内容】职称 & 【模板测试内容】签名 \\
-  \hline
-  & & \\
-  \hline
-  & & \\
-  \hline
-  & & \\
-  \hline
-\end{tabularx}
-
-\vspace{1.2cm}
-
-\noindent 指导老师（签名）：\underline{\hspace{5cm}}
-
-\vspace{1.2cm}
-
-\begin{flushright}
-  华南师范大学\underline{\hspace{3cm}}学院（公章）
-
-  \vspace{0.5cm}
-
-  年\hspace{1.2cm}月\hspace{1.2cm}日
-\end{flushright}
-
-\vfill
-
-\noindent{\hei 说明：}【模板测试内容，不属于正式论文正文】正式提交前，本页应替换为学院最终要求的答辩合格证明页面或彩色扫描页。
-
+\begingroup
+  \setlength{\parindent}{0pt}
+  \setlength{\fboxsep}{0pt}
+  \setlength{\fboxrule}{.55pt}
+  \newcommand{\defenseblank}[1]{\underline{\makebox[#1]{}}}
+  \newcommand{\memberrow}{\rule[-2.7mm]{0pt}{9.2mm} & & & \\ \hline}
+  \noindent\fbox{%
+    \begin{minipage}[c][232mm][c]{\dimexpr\textwidth-2\fboxrule\relax}
+      \centering
+      \begin{minipage}{136mm}
+        \setlength{\parindent}{0pt}
+        \song\zihao{4}
+        {\centering\hei\zihao{3}华南师范大学学位答辩合格证明（空表）\par}
+        \vspace{12mm}
+        学位申请人：\defenseblank{95mm}\par
+        \vspace{3mm}
+        论文题目：\defenseblank{105mm}\par
+        \vspace{2mm}
+        \hspace*{5em}\defenseblank{105mm}\par
+        \vspace{3mm}
+        答辩委员会表决结果：\defenseblank{78mm}\par
+        \vspace{10mm}
+        {\centering\hei\zihao{3}硕士学位答辩委员会成员名单\par}
+        \vspace{4mm}
+        {\song\zihao{-4}%
+        \begin{tabularx}{\linewidth}{|*{2}{>{\centering\arraybackslash}p{24mm}|}%
+            >{\centering\arraybackslash}X|>{\centering\arraybackslash}p{23mm}|}
+          \hline
+          \rule[-2.7mm]{0pt}{9.2mm}姓名 & 职称 & 单位 & 备注 \\ \hline
+          \memberrow\memberrow\memberrow\memberrow\memberrow\memberrow\memberrow
+        \end{tabularx}\par}
+        \vspace{10mm}
+        指导老师（签名）：\defenseblank{49mm}\par
+        \vspace{8mm}
+        {\raggedleft
+          华南师范大学\defenseblank{44mm}学院（公章）\par
+          \vspace{3mm}
+          \hspace*{10mm}年\hspace{10mm}月\hspace{10mm}日\hspace*{5mm}\par}
+      \end{minipage}
+    \end{minipage}%
+  }\par
+\endgroup
 \cleardoublepage
