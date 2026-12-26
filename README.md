@@ -1,30 +1,31 @@
 # Graduate Paper
 
-华南师范大学 0854 电子信息硕士论文 LaTeX 工程初始化仓库。
+华南师范大学 0854 电子信息硕士论文《面向三维医学图像分割的局部—全局与尺度结构协同建模方法研究》。当前按章节修订，首批为中英文摘要和第一章。稿件仍待作者审阅。
 
-本仓库当前处于 P-000 基础设施阶段，只包含模板、格式、章节骨架、文献格式测试和项目管理文档。所有正文占位均标记为：
+**网页端绘图请先读 [配图任务](docs/FIGURE_BRIEF.md) 和 [第一章原文](chapters/ch01_introduction.tex)。** 查找 `FIGURE-ANCHOR`。1.1 解释图像分割困难，1.4 交代两项研究的技术路线。作者选定新图后再接入排版。其他章节的材料、现图来源与审阅路径见[外部交接入口](EXTERNAL_REVIEW_HANDOFF.md)。旧任务记录、占位台账和早期配图草案仅供历史追溯。当前画图范围由配图任务书和同一提交的正文共同确定。
 
-`【模板测试内容，不属于正式论文正文】`
+[中文摘要](frontmatter/abstract_cn.tex) · [英文摘要](frontmatter/abstract_en.tex) · [绪论](chapters/ch01_introduction.tex) · [理论](chapters/ch02_background.tex) · [工作一](chapters/ch03_vil_unet.tex) · [工作二](chapters/ch04_scale_specific.tex) · [总结](chapters/ch05_conclusion.tex)
 
 ## Compile
 
-Use XeLaTeX. On Overleaf, set:
+使用 XeLaTeX 和 Biber。两套入口共用五章、摘要、图片和文献，正文只需修改一次。
 
-- Compiler: XeLaTeX
-- Main document: `main.tex`
-- Bibliography tool: Biber if prompted
+| 入口 | 用途 |
+|---|---|
+| `main.tex` | 完整 0854 模板。含中英文封面、答辩空表、成果表和未签署声明。 |
+| `review.tex` | 匿名评阅预览。保留公开引文和工具使用说明，去掉身份、致谢、成果和签章栏目。 |
 
-Local compile was not available during initialization because `xelatex` and `latexmk` were not found in PATH.
+在安装了 XeLaTeX、Biber 和 latexmk 的环境中，按需要选择 `latexmk -xelatex main.tex` 或 `latexmk -xelatex review.tex`。版面要求见[格式说明](docs/SCNU_0854_FORMAT_SPEC.md)。姓名、学号、导师和签署日期保留空栏。提交前按学院对应批次要求核对。
 
 ## Important Files
 
-- `main.tex`: root entry point for Overleaf.
+- `main.tex` loads the front matter, five chapters, bibliography and back matter.
 - `scnuthesis.cls`: SCNU 0854 thesis class adapted from `scnu/scnuthesis` behavior and official 0854 format requirements.
 - `frontmatter/thesis_info.tex`: thesis metadata placeholder.
-- `chapters/`: five-chapter frozen V1.0 skeleton; formal prose remains TODO-only.
+- `chapters/` contains the five chapters. Typeset figures are in `figures/`.
 - `docs/SCNU_0854_FORMAT_SPEC.md`: extracted official format requirements.
 - `docs/TEMPLATE_CHANGELOG.md`: upstream/template comparison and deviations.
-- `docs/FACTS_AND_NUMBERS.md`: evidence boundary for formal claims.
+- `EXTERNAL_REVIEW_HANDOFF.md` links the current text and figures. Use the methods and tables in each chapter to interpret results.
 
 ## Source Materials
 
