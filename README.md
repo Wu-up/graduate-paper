@@ -1,8 +1,8 @@
 # Graduate Paper
 
-华南师范大学 0854 电子信息硕士论文《面向三维医学图像分割的局部—全局与尺度结构协同建模方法研究》。当前按章节修订，首批为中英文摘要和第一章。稿件仍待作者审阅。
+华南师范大学 0854 电子信息硕士论文《面向三维医学图像分割的局部—全局与尺度结构协同建模方法研究》。当前版本 RESEARCH-LINE-01，由 ViL-UNet 的局部与全局协同表达引出多尺度结构证据与解码修正。详见[研究主线](docs/RESEARCH_MAINLINE.md)。稿件仍待作者审阅。
 
-**网页端绘图请先读 [配图任务](docs/FIGURE_BRIEF.md) 和 [第一章原文](chapters/ch01_introduction.tex)。** 查找 `FIGURE-ANCHOR`。1.1 解释图像分割困难，1.4 交代两项研究的技术路线。作者选定新图后再接入排版。其他章节的材料、现图来源与审阅路径见[外部交接入口](EXTERNAL_REVIEW_HANDOFF.md)。旧任务记录、占位台账和早期配图草案仅供历史追溯。当前画图范围由配图任务书和同一提交的正文共同确定。
+**网页端绘图请先读 [配图任务](docs/FIGURE_BRIEF.md) 和 [第一章原文](chapters/ch01_introduction.tex)。** 查找 `FIGURE-ANCHOR`。1.1 解释图像分割困难，1.4 用纵向路线交代主体继承和问题深化。作者选定新图后再接入排版。其他章节的材料、现图来源与审阅路径见[外部交接入口](EXTERNAL_REVIEW_HANDOFF.md)。旧任务记录、占位台账和早期配图草案仅供历史追溯。当前画图范围由配图任务书和同一提交的正文共同确定。
 
 [中文摘要](frontmatter/abstract_cn.tex) · [英文摘要](frontmatter/abstract_en.tex) · [绪论](chapters/ch01_introduction.tex) · [理论](chapters/ch02_background.tex) · [工作一](chapters/ch03_vil_unet.tex) · [工作二](chapters/ch04_scale_specific.tex) · [总结](chapters/ch05_conclusion.tex)
 

@@ -1,54 +1,26 @@
-# Figure Plan
+# 全文配图与结果图核对
 
-All planned displays are `PLACEHOLDER` until a source artifact, final architecture decision, drawing instruction, or verified result is attached. This is a functional plan only; it does not authorize final figures, numerical annotations, or formula diagrams.
+RESEARCH-LINE-01。先读[研究主线](RESEARCH_MAINLINE.md)，再读[两幅第一章图的完整提示词](FIGURE_BRIEF.md)。本批只更新图文要求。正文有八幅现图，第一章有两个不可见锚点，均待作者后续在网页端选图。
 
-## Chapter 1
+## 研究路线与计算路径
 
-| Display | Location | Status | Function | Evidence / Prerequisite |
-|---|---|---|---|---|
-| 论文总体技术路线图 | 1.4 | PLACEHOLDER | Show the progression from Work1 spatial local--global collaboration to Work2 scale-level structural collaboration. | Frozen architecture; no invented internals. |
+1. 1.1 的 `CH01-MOTIVATION` 展示同一局部判断的两个层次。相邻切片帮助辨别组织，采样间隔影响能否分清窄部。示意图不表示实测误差或预测。
+2. 1.4 的 `CH01-ROUTE` 由三维分割、ViL-UNet、已有主体与待解决的尺度问题、SSEM、共同目标构成一条纵向路线。四个向下箭头只说明研究发展。过渡区要能解释已有上下文为何仍需多尺度结构证据。
+3. 后续网络图按真实输入到输出逐箭头复核。第一章只需点明主体沿用，图 3.1 与图 4.1 各自准确展示对应版本。若将来获准绘制联合方案，图题和图内均应标明“待验证的组合方案”，无性能数值，不能替代第四章实测图。
 
-## Chapter 2
+## 八幅现图与正文接口
 
-| Display | Location | Status | Function | Evidence / Prerequisite |
-|---|---|---|---|---|
-| U-Net结构示意 | 2.2.2, if needed | PLACEHOLDER | Clarify encoder--decoder hierarchy and skip connections. | Original source or approved redraw instruction. |
-| 全局建模/序列化概念图 | 2.3, if needed | PLACEHOLDER | Clarify the concept of visual sequence modeling. | Original source or approved conceptual drawing. |
+| 图与位置 | 读者应能判断什么 | 核对与保留要求 |
+|---|---|---|
+| [2.1](../figures/ch02/sampling_alignment.pdf)　2.4 | 两侧响应插值为何可能恢复不出窄峰 | 用同一响应函数解释采样与插值。第一章动机图只画几何关系 |
+| [3.1](../figures/ch03/work1_vil_unet_architecture.png)　3.2 | 卷积编码、深层序列更新及增强跳接怎样把上下文交给解码器 | 按正式论文解读竖向虚线，图注和 3.5 补明拼接前的 ViL 更新。若重绘，跳接显示 ViL，连续模块轮换四种访问次序 |
+| [3.2](../figures/ch03/work1_synapse_visual.png)　3.6.7 | 同一局部在标注与方法列中的覆盖有何差异 | 保留正式论文像素与列序，按红框定位，避免把单幅观察当作错因 |
+| [3.3](../figures/ch03/acdc_comparison.pdf)　3.6.7 | 心室主体与心肌窄带的轮廓变化 | 保留原图前五列和重新排印的颜色图例，不由单幅推测心动时相 |
+| [4.1](../figures/ch04/ssem_architecture.pdf)　4.3 | 沿用的混合主体在哪里接收新增证据 | 普通跳接参与拼接，卷积后修正。五组分别计算，仅 E₃、E₂、E₁ 接入。第四解码块无结构调制 |
+| [4.2](../figures/ch04/ssem_unit.pdf)　4.5 | 为何通道系数一致时不同位置仍可得到不同修正 | 原特征与三轴差分绝对值之和投影。解码特征和证据都入门控与残差两路。原特征直达加法节点 |
+| [4.3](../figures/ch04/paired_overlap_distance.pdf)　4.7.3 | 重叠提高是否伴随表面距离缩短 | 三层调制减固定残差。只画 90 个共同有限配对，不用全部 96 项重叠结果替代 |
+| [4.4](../figures/ch04/gate_cases.pdf)　4.7.5 | 门控输入改变后，同一病例在两次训练下的方向是否一致 | 同一组六例开发病例，两个种子。当前窗口减固定描述，固定描述组仍有门控网络 |
 
-## Chapter 3
+## 后续接入
 
-| Display | Location | Status | Function | Evidence / Prerequisite |
-|---|---|---|---|---|
-| ViL-UNet总体架构 | 3.2 | PLACEHOLDER | Explain verified Work1 data flow. | Work1 paper or verified architecture material. |
-| Vision-xLSTM/多方向建模示意 | 3.4 | PLACEHOLDER | Explain verified sequence and directional modeling. | Work1 paper or verified architecture material. |
-| Work1定量结果表 | 3.6.3--3.6.4 | PLACEHOLDER | Report PAPER_REPORTED Synapse and ACDC evidence. | `PAPER_REPORTED`; organ rows only after source recovery. |
-| ViL blocks消融表 | 3.6.5 | PLACEHOLDER | Test reported block-count behavior. | `PAPER_REPORTED`. |
-| Work1效率表 | 3.6.6 | PLACEHOLDER | Report Params and FLOPs without equating them to runtime. | `PAPER_REPORTED`; no unverified VRAM/time. |
-
-## Chapter 4
-
-| Display | Location | Status | Function | Evidence / Prerequisite |
-|---|---|---|---|---|
-| Work1到Work2问题递进示意 | 4.1 | PLACEHOLDER | Explain spatial-to-scale research progression. | Frozen architecture; no performance claim. |
-| Full-History与No-History设计动机示意 | 4.2 | PLACEHOLDER | Explain why R2 motivates scale-specific, history-independent, adaptive design exploration. | `EXPERIMENTALLY_VERIFIED` pre-study; explicitly label it. |
-| Work2总体架构 | 4.3 | PLACEHOLDER | Explain final verified data flow. | Final method design freeze. |
-| SSE模块图 | 4.4 | PLACEHOLDER | Explain scale-specific evidence modeling. | Final method design freeze. |
-| IM模块图 | 4.5 | PLACEHOLDER | Explain independent adaptive modulation. | Final method design freeze. |
-| SDE模块图 | 4.6 | PLACEHOLDER | Explain structure-guided decoding. | Final method design freeze. |
-| 总体对比表 | 4.7.2 | PLACEHOLDER | Test final overall efficacy. | Final Work2 verified results only. |
-| 器官级结果表 | 4.7.3 | PLACEHOLDER | Report difficult structures and exceptions together. | Final Work2 verified results only. |
-| 历史传播策略表 | 4.7.4 | PLACEHOLDER | Separate pre-study signal from final method comparison. | Evidence identities must remain separated. |
-| 模块消融表 | 4.7.5 | PLACEHOLDER | Test SSE, IM, SDE and complementarity. | Final Work2 verified results only. |
-| 效率表 | 4.7.6 | PLACEHOLDER | Report Params, FLOPs, Peak VRAM, and inference time. | Final measurements only. |
-| 定性可视化 | 4.7.7 | PLACEHOLDER | Show typical, difficult, boundary, and where useful failure cases. | Authentic final experimental output only. |
-
-## Chapter 5
-
-No new core figure or table is planned. The chapter should recover the evidence already established in Chapters 3 and 4.
-
-## Rules
-
-- Do not draw final figures from memory.
-- Do not invent architecture details, numerical annotations, or experimental outputs.
-- Each display must answer a defined research question and be analyzed in the text.
-- Save editable sources with exported figures when formal figures are created.
+由作者在网页端启动绘图并选择文件。A1 先核图文关系与证据，再核印刷宽度、字形、灰度可读性、箭头和图号。B1 按明确范围补充读图段落。新图接入后复编完整与匿名入口，检查图表目录、图前首次引用与页内位置。历史图号、旧候选任务和绘图脚本记录仅供版本追踪。

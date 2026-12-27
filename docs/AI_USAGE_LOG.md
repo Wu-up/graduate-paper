@@ -12,6 +12,7 @@ Use this log to support the formal AI tool declaration. Entries should be factua
 | 2026-12-21 | Codex | CH04-04 工作一历史来源与评分复算，辅助起草、改写与核查五章及中英文摘要，对照源码复核公式、实测记录、图表和分页，制作完整模板和匿名评阅预览 | Yes, local draft | Pending author review |
 | 2026-12-21 至 22 | Codex | CH04-05 辅助修改五章和中英文摘要，检索并核查文献，绘制采样与插值示意图和实测配对差值图，汇总小结构漏分与误分，协助审读与排版 | Yes, local draft | Pending author review |
 | 2026-12-26 | Codex | ABSTRACT-CH01-01 对照规范和参考论文，辅助改写中英文摘要和第一章，核对引文、实验结论与章节联系，编制两幅概念图的绘图说明。图稿尚未接入 | Yes, draft | Pending author review |
+| 2026-12-27 | Codex | RESEARCH-LINE-01 核对正式论文、恢复工程和既有实验，辅助重构双语摘要和五章研究主线、补充符号表、修订图文说明并复核排版。未生成新图 | Yes, draft | Pending author review |
 
 ## Entry Template
 
