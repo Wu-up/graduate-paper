@@ -2,17 +2,11 @@
 
 本稿研究三维医学图像分割。ViL-UNet 将较远位置的形态信息引入局部判断，尺度特异结构证据调制方法（SSEM）沿用这一混合主体，进一步利用不同网格上的局部变化修正解码特征。
 
-## 在网页端制作第一章技术路线图
+## 第一章技术路线图与配图位置
 
-按同一提交读取[完整绘图提示词](docs/FIGURE_BRIEF.md)、[研究主线](docs/RESEARCH_MAINLINE.md)与[第一章](chapters/ch01_introduction.tex)。在绪论中查找 `CH01-ROUTE`。图题为“面向三维医学图像分割的研究思路与技术路线”。图内从三维分割问题出发，依次经过 ViL-UNet、尺度问题、SSEM，落到两项研究的共同目标。
+[第一章](chapters/ch01_introduction.tex) 1.4 已插入[面向三维医学图像分割的研究思路与技术路线](figures/ch01/ch01_route.png)，图位 `CH01-ROUTE`，标签 `fig:ch1-route`。沿四枚灰色向下箭头阅读两阶段研究。图中间的一对网格说明，已经能借助远处的形态辨别组织时，仍要利用局部变化确定狭窄部位的轮廓。上方横向箭头示意 ViL 遍历方向，下方横向箭头示意解码特征与同尺度证据共同生成逐位置残差。详见[研究主线](docs/RESEARCH_MAINLINE.md)和[全文插图导读](docs/FIGURE_PLAN.md)。
 
-以下文字可单独复制给绘图窗口。
-
-~~~text
-请从 https://github.com/Wu-up/graduate-paper 读取本次指定版本，先打开 EXTERNAL_REVIEW_HANDOFF.md《论文阅读与绘图入口》。本次只处理 CH01-ROUTE。按 docs/FIGURE_BRIEF.md 的第一段完整提示词，结合 docs/RESEARCH_MAINLINE.md 和第一章 1.4，给出图内文字与五区纵向布局，再制作一张中文技术路线图。过渡区要让读者看懂，已有上下文为什么还需要结合各尺度的局部变化。回复聚焦图稿、文字和阅读顺序。
-~~~
-
-另一幅 `CH01-MOTIVATION` 位于 1.1，以相邻切片与疏密不同的采样网格说明分割难点。该图有[独立提示词](docs/FIGURE_BRIEF.md)。[全文插图导读](docs/FIGURE_PLAN.md)按正文位置列出其他八幅图的源文件和阅读方法。
+绪论 1.1 预留 `CH01-MOTIVATION`。需要制作该图时，使用[动机图绘图提示词](docs/FIGURE_BRIEF.md)。已有技术路线图沿用本版原图。
 
 ## 研究脉络
 
@@ -30,7 +24,7 @@
 
 ## 分节阅读
 
-**第一章**　[1.1 研究背景与意义](chapters/ch01_introduction.tex#L6) · [1.2 国内外研究现状](chapters/ch01_introduction.tex#L22) · [1.2.1 基于CNN的医学图像分割方法](chapters/ch01_introduction.tex#L24) · [1.2.2 基于Transformer的医学图像分割方法](chapters/ch01_introduction.tex#L36) · [1.2.3 基于高效长距离建模的医学图像分割方法](chapters/ch01_introduction.tex#L48) · [1.2.4 基于多尺度与结构信息增强的医学图像分割方法](chapters/ch01_introduction.tex#L64) · [1.3 现有方法存在的问题](chapters/ch01_introduction.tex#L80) · [1.4 本文主要研究内容](chapters/ch01_introduction.tex#L92) · [1.4.1 基于Vision-xLSTM的局部–全局协同分割方法](chapters/ch01_introduction.tex#L98) · [1.4.2 基于尺度特异结构证据调制的分割方法](chapters/ch01_introduction.tex#L106) · [1.5 论文组织结构](chapters/ch01_introduction.tex#L118) · [1.6 本章小结](chapters/ch01_introduction.tex#L124)
+**第一章**　[1.1 研究背景与意义](chapters/ch01_introduction.tex#L6) · [1.2 国内外研究现状](chapters/ch01_introduction.tex#L22) · [1.2.1 基于CNN的医学图像分割方法](chapters/ch01_introduction.tex#L24) · [1.2.2 基于Transformer的医学图像分割方法](chapters/ch01_introduction.tex#L36) · [1.2.3 基于高效长距离建模的医学图像分割方法](chapters/ch01_introduction.tex#L48) · [1.2.4 基于多尺度与结构信息增强的医学图像分割方法](chapters/ch01_introduction.tex#L64) · [1.3 现有方法存在的问题](chapters/ch01_introduction.tex#L80) · [1.4 本文主要研究内容](chapters/ch01_introduction.tex#L92) · [1.4.1 基于Vision-xLSTM的局部–全局协同分割方法](chapters/ch01_introduction.tex#L109) · [1.4.2 基于尺度特异结构证据调制的分割方法](chapters/ch01_introduction.tex#L117) · [1.5 论文组织结构](chapters/ch01_introduction.tex#L129) · [1.6 本章小结](chapters/ch01_introduction.tex#L135)
 
 **第二章**　[2.1 三维医学图像与分割任务](chapters/ch02_background.tex#L3) · [2.2 卷积神经网络与U形编码器–解码器](chapters/ch02_background.tex#L25) · [2.2.1 三维卷积与局部特征提取](chapters/ch02_background.tex#L27) · [2.2.2 U-Net编码器–解码器与跳跃连接](chapters/ch02_background.tex#L46) · [2.3 长距离上下文建模](chapters/ch02_background.tex#L56) · [2.3.1 Transformer与自注意力机制](chapters/ch02_background.tex#L60) · [2.3.2 xLSTM与Vision-xLSTM](chapters/ch02_background.tex#L77) · [2.4 多尺度特征与尺度结构信息](chapters/ch02_background.tex#L89) · [2.5 损失函数与评价指标](chapters/ch02_background.tex#L123) · [2.5.1 分割损失函数](chapters/ch02_background.tex#L127) · [2.5.2 分割精度指标](chapters/ch02_background.tex#L140) · [2.5.3 模型效率指标](chapters/ch02_background.tex#L167) · [2.6 本章小结](chapters/ch02_background.tex#L177)
 
