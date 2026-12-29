@@ -4,7 +4,11 @@
 
 **[论文阅读与绘图入口](EXTERNAL_REVIEW_HANDOFF.md)**　[第一章绘图提示词](docs/FIGURE_BRIEF.md) · [研究主线](docs/RESEARCH_MAINLINE.md) · [全文插图导读](docs/FIGURE_PLAN.md)
 
-ViL-UNet 通过三维卷积和多方向序列建模，让局部特征获得跨切片的上下文。沿用这一混合网络主体，尺度特异结构证据调制方法将不同网格上的局部变化用于逐级解码。第一章 1.4 的[技术路线图](figures/ch01/ch01_route.png)以同一窄带在两种网格上的采样差异说明两项研究如何衔接。1.1 另预留动机图位 `CH01-MOTIVATION`。
+ViL-UNet 通过三维卷积和多方向序列建模，让局部特征获得跨切片的上下文。沿用这一混合网络主体，尺度特异结构证据调制方法将不同网格上的局部变化用于逐级解码。
+
+[第二章](chapters/ch02_background.tex)从同一体素在不同窗口中的位置出发，说明特征如何对齐、远处信息怎样传到局部，以及如何评价重建出的轮廓。
+
+[第一章技术路线图](figures/ch01/ch01_route.png)暂保留当前版本，图稿待重审。1.1 的动机图暂停制作。
 
 [中文摘要](frontmatter/abstract_cn.tex) · [英文摘要](frontmatter/abstract_en.tex) · [绪论](chapters/ch01_introduction.tex) · [理论](chapters/ch02_background.tex) · [工作一](chapters/ch03_vil_unet.tex) · [工作二](chapters/ch04_scale_specific.tex) · [总结](chapters/ch05_conclusion.tex)
 
