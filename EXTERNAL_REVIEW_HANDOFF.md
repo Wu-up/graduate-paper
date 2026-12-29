@@ -2,6 +2,15 @@
 
 本稿研究三维医学图像分割。ViL-UNet 将较远位置的形态信息引入局部判断，尺度特异结构证据调制方法（SSEM）沿用这一混合主体，进一步利用不同网格上的局部变化修正解码特征。
 
+## 第三章阅读顺序
+
+[第三章](chapters/ch03_vil_unet.tex)从器官末端的分割讲起。沿图 3.1 追踪同一处轮廓，观察瓶颈支路和跳跃连接分别保留了哪些信息。3.4 用记忆更新式解释表 2.1 中的步数差异，3.5 再将两路信息放回同一网格。
+
+- [3.6.3　Synapse](chapters/ch03_vil_unet.tex#L142) 分别按区域重叠与表面距离选择参照，再看左肾、胰腺和胆囊的差异。
+- [3.6.4　ACDC](chapters/ch03_vil_unet.tex#L202) 沿左心室腔与心肌的共用轮廓，理解一次局部偏移怎样影响两类分割。
+- [3.6.5　深度消融](chapters/ch03_vil_unet.tex#L232) 分开阅读瓶颈模块数量与编码器卷积层数两组实验。[3.6.6](chapters/ch03_vil_unet.tex#L278) 比较参数量与浮点运算量。
+- [3.6.7　局部轮廓](chapters/ch03_vil_unet.tex#L310) 对照图 3.2 同一张切片上框内和框外的覆盖，再沿图 3.3 的心肌内外缘观察预测差异。
+
 ## 第二章阅读顺序
 
 从[第二章](chapters/ch02_background.tex)的体素坐标和滑窗预测开始。2.2 区分采样步距、感受野与两路特征的空间对齐。2.3.2 的表 2.1 列出同一对相邻特征块在四种遍历次序中的下标，读表时留意哪些操作改变先后，哪些改变间隔。2.4 通过[图 2.1](figures/ch02/sampling_alignment.pdf)的窄峰与线性段解释插值为何会得到不同的结果。2.5 从体素概率到区域重叠与表面距离，最后讨论单个窗口和整卷推理的开销。
@@ -30,7 +39,7 @@
 
 **第二章**　[2.1 三维医学图像与分割任务](chapters/ch02_background.tex#L3) · [2.2 卷积神经网络与U形编码器–解码器](chapters/ch02_background.tex#L28) · [2.2.1 三维卷积与局部特征提取](chapters/ch02_background.tex#L30) · [2.2.2 U-Net编码器–解码器与跳跃连接](chapters/ch02_background.tex#L57) · [2.3 长距离上下文建模](chapters/ch02_background.tex#L69) · [2.3.1 Transformer与自注意力机制](chapters/ch02_background.tex#L73) · [2.3.2 xLSTM与Vision-xLSTM](chapters/ch02_background.tex#L94) · [2.4 多尺度特征与尺度结构信息](chapters/ch02_background.tex#L131) · [2.5 损失函数与评价指标](chapters/ch02_background.tex#L167) · [2.5.1 分割损失函数](chapters/ch02_background.tex#L171) · [2.5.2 分割精度指标](chapters/ch02_background.tex#L201) · [2.5.3 模型效率指标](chapters/ch02_background.tex#L236) · [2.6 本章小结](chapters/ch02_background.tex#L248)
 
-**第三章**　[3.1 引言](chapters/ch03_vil_unet.tex#L3) · [3.2 ViL-UNet总体架构](chapters/ch03_vil_unet.tex#L13) · [3.3 三维局部特征编码](chapters/ch03_vil_unet.tex#L33) · [3.4 Vision-xLSTM全局上下文建模](chapters/ch03_vil_unet.tex#L45) · [3.4.1 三维特征序列化与多方向建模](chapters/ch03_vil_unet.tex#L49) · [3.4.2 ViL模块及长距离信息交互](chapters/ch03_vil_unet.tex#L68) · [3.5 解码与特征融合](chapters/ch03_vil_unet.tex#L94) · [3.6 实验与结果分析](chapters/ch03_vil_unet.tex#L106) · [3.6.1 数据集与实验设置](chapters/ch03_vil_unet.tex#L110) · [3.6.2 评价指标与对比方法](chapters/ch03_vil_unet.tex#L118) · [3.6.3 Synapse实验结果与分析](chapters/ch03_vil_unet.tex#L124) · [3.6.4 ACDC实验结果与分析](chapters/ch03_vil_unet.tex#L175) · [3.6.5 ViL模块数量消融实验](chapters/ch03_vil_unet.tex#L201) · [3.6.6 模型复杂度与效率分析](chapters/ch03_vil_unet.tex#L226) · [3.6.7 可视化分析](chapters/ch03_vil_unet.tex#L250) · [3.7 本章小结](chapters/ch03_vil_unet.tex#L277)
+**第三章**　[3.1 引言](chapters/ch03_vil_unet.tex#L3) · [3.2 ViL-UNet总体架构](chapters/ch03_vil_unet.tex#L13) · [3.3 三维局部特征编码](chapters/ch03_vil_unet.tex#L35) · [3.4 Vision-xLSTM全局上下文建模](chapters/ch03_vil_unet.tex#L43) · [3.4.1 三维特征序列化与多方向建模](chapters/ch03_vil_unet.tex#L47) · [3.4.2 ViL模块及长距离信息交互](chapters/ch03_vil_unet.tex#L72) · [3.5 解码与特征融合](chapters/ch03_vil_unet.tex#L103) · [3.6 实验与结果分析](chapters/ch03_vil_unet.tex#L124) · [3.6.1 数据集与实验设置](chapters/ch03_vil_unet.tex#L128) · [3.6.2 评价指标与对比方法](chapters/ch03_vil_unet.tex#L136) · [3.6.3 Synapse实验结果与分析](chapters/ch03_vil_unet.tex#L142) · [3.6.4 ACDC实验结果与分析](chapters/ch03_vil_unet.tex#L202) · [3.6.5 瓶颈模块数量与编码器卷积层数消融实验](chapters/ch03_vil_unet.tex#L232) · [3.6.6 模型复杂度与效率分析](chapters/ch03_vil_unet.tex#L278) · [3.6.7 可视化分析](chapters/ch03_vil_unet.tex#L310) · [3.7 本章小结](chapters/ch03_vil_unet.tex#L344)
 
 **第四章**　[4.1 引言](chapters/ch04_scale_specific.tex#L3) · [4.2 跨尺度结构建模的前置分析](chapters/ch04_scale_specific.tex#L15) · [4.3 尺度特异结构证据调制方法总体架构](chapters/ch04_scale_specific.tex#L49) · [4.4 尺度特异结构证据建模](chapters/ch04_scale_specific.tex#L74) · [4.5 独立尺度自适应调制](chapters/ch04_scale_specific.tex#L106) · [4.6 结构证据引导的解码增强](chapters/ch04_scale_specific.tex#L140) · [4.7 实验与结果分析](chapters/ch04_scale_specific.tex#L163) · [4.7.1 数据划分与评价指标](chapters/ch04_scale_specific.tex#L165) · [4.7.2 不同解码配置的整体表现](chapters/ch04_scale_specific.tex#L193) · [4.7.3 器官差异与漏分分析](chapters/ch04_scale_specific.tex#L227) · [4.7.4 归一化统计量与结构差分的影响](chapters/ch04_scale_specific.tex#L301) · [4.7.5 通道权重随输入变化的作用](chapters/ch04_scale_specific.tex#L333) · [4.7.6 模型复杂度与推理开销](chapters/ch04_scale_specific.tex#L375) · [4.8 本章小结](chapters/ch04_scale_specific.tex#L398)
 
