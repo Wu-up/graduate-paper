@@ -6,6 +6,8 @@
 
 ViL-UNet 通过三维卷积和多方向序列建模，让局部特征获得跨切片的上下文。沿用这一混合网络主体，尺度特异结构证据调制方法将不同网格上的局部变化用于逐级解码。
 
+[第五章](chapters/ch05_conclusion.tex)归纳两项研究。[主要结论](chapters/ch05_conclusion.tex#L18)结合深度实验、器官覆盖和表面距离解释分割表现，[局限性与展望](chapters/ch05_conclusion.tex#L47)讨论遍历次序、局部修正和整卷推理开销。
+
 [第四章](chapters/ch04_scale_specific.tex)从细长区域的漏分出发，介绍各层怎样利用结构证据修正解码特征。[4.7 节](chapters/ch04_scale_specific.tex#L199)按病例分析目标覆盖与表面距离的差异，再分别考察归一化统计量、局部差分和门控输入。
 
 [第三章](chapters/ch03_vil_unet.tex)沿编码、瓶颈和跳跃路径解释 ViL-UNet。重点可读 [3.6 实验与结果分析](chapters/ch03_vil_unet.tex#L124)，对照两组深度消融与腹部、心脏切片的局部误差。
