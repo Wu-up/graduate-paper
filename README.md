@@ -4,9 +4,9 @@
 
 **[论文阅读与绘图入口](EXTERNAL_REVIEW_HANDOFF.md)**　[第一章绘图提示词](docs/FIGURE_BRIEF.md) · [研究主线](docs/RESEARCH_MAINLINE.md) · [全文插图导读](docs/FIGURE_PLAN.md)
 
-ViL-UNet 通过三维卷积和多方向序列建模，让局部特征获得跨切片的上下文。沿用这一混合网络主体，尺度特异结构证据调制方法将不同网格上的局部变化用于逐级解码。
+跨切片的轮廓能提示器官的走向。器官逐渐收窄时，怎样判断它在当前截面上延伸到哪里？ViL-UNet 在特征融合前通过瓶颈和跳跃路径传递上下文。尺度特异结构证据调制方法（SSEM）进一步研究融合后的解码特征如何利用同尺度的局部变化逐级修正轮廓。
 
-[第五章](chapters/ch05_conclusion.tex)归纳两项研究。[主要结论](chapters/ch05_conclusion.tex#L18)结合深度实验、器官覆盖和表面距离解释分割表现，[局限性与展望](chapters/ch05_conclusion.tex#L47)讨论遍历次序、局部修正和整卷推理开销。
+[第五章](chapters/ch05_conclusion.tex)归纳两项研究。[主要结论](chapters/ch05_conclusion.tex#L14)结合深度实验、器官覆盖和表面距离解释分割表现，[局限性与展望](chapters/ch05_conclusion.tex#L39)讨论遍历次序、局部修正和整卷推理开销。
 
 [第四章](chapters/ch04_scale_specific.tex)从细长区域的漏分出发，介绍各层怎样利用结构证据修正解码特征。[4.7 节](chapters/ch04_scale_specific.tex#L199)按病例分析目标覆盖与表面距离的差异，再分别考察归一化统计量、局部差分和门控输入。
 

@@ -1,12 +1,12 @@
 # 论文阅读与绘图入口
 
-本稿研究三维医学图像分割。ViL-UNet 将较远位置的形态信息引入局部判断，尺度特异结构证据调制方法（SSEM）沿用这一混合主体，进一步利用不同网格上的局部变化修正解码特征。
+两项研究都用三维卷积提取局部特征，通过多方向 ViL 瓶颈传递上下文，再逐级解码。读图时请留意融合的位置。第三章的 ViL-UNet 在拼接前用 ViL 更新各层跳跃特征。第四章的尺度特异结构证据调制方法（SSEM）在前三个解码块中直接拼接同尺度编码特征与上采样特征，经双卷积融合后，再结合本尺度证据修正解码特征。
 
 ## 第五章阅读顺序
 
 - [5.1　全文工作总结](chapters/ch05_conclusion.tex#L3) 对照[第一章的研究内容](chapters/ch01_introduction.tex#L92)，先看跨切片的信息从哪条路径传来，再看解码器在何处取得局部修正的依据。
-- [5.2　主要研究结论](chapters/ch05_conclusion.tex#L18) 对读[第三章的两组深度实验](chapters/ch03_vil_unet.tex#L232)与[第四章的逐例分析](chapters/ch04_scale_specific.tex#L271)。当两种方法的区域重叠程度相近时，表面偏差可以有多大差别？小结构从完全漏分变成与标注相交后，补回了多少目标？
-- [5.3　局限性与展望](chapters/ch05_conclusion.tex#L47) 从[遍历次序](chapters/ch03_vil_unet.tex#L47)、[门控输入](chapters/ch04_scale_specific.tex#L404)和[整卷推理开销](chapters/ch04_scale_specific.tex#L452)回看后续实验要分别改变什么条件、观察哪些误差。
+- [5.2　主要研究结论](chapters/ch05_conclusion.tex#L14) 对读[第三章的两组深度实验](chapters/ch03_vil_unet.tex#L232)与[第四章的逐例分析](chapters/ch04_scale_specific.tex#L271)。当两种方法的区域重叠程度相近时，表面偏差可以有多大差别？小结构从完全漏分变成与标注相交后，补回了多少目标？
+- [5.3　局限性与展望](chapters/ch05_conclusion.tex#L39) 从[遍历次序](chapters/ch03_vil_unet.tex#L47)、[门控输入](chapters/ch04_scale_specific.tex#L406)和[整卷推理开销](chapters/ch04_scale_specific.tex#L454)回看后续实验要分别改变什么条件、观察哪些误差。
 
 ## 第四章阅读顺序
 
@@ -14,8 +14,8 @@
 
 - [4.2　跨尺度信息](chapters/ch04_scale_specific.tex#L15) 先固定瓶颈和解码器的读出位置，比较生成结构状态时是否沿编码层累积历史信息。再沿 [4.3 节](chapters/ch04_scale_specific.tex#L67)图 4.1 追踪解码器如何把上一级的修正传到下一级。
 - [4.4　结构证据](chapters/ch04_scale_specific.tex#L99) 看符号相反的差分为何会相互抵消。对照图 4.2 和 [4.5](chapters/ch04_scale_specific.tex#L133)、[4.6](chapters/ch04_scale_specific.tex#L167)，看同一通道的两个位置如何在共享权重时得到方向相反的修正。
-- [4.7.1　两组实验](chapters/ch04_scale_specific.tex#L201) 区分 12 例评估与 6 例开发。[4.7.2](chapters/ch04_scale_specific.tex#L235) 比较五种配置。[4.7.3](chapters/ch04_scale_specific.tex#L271) 结合图 4.3 读病例 8 和 12 的右肾、脾脏，再看右肾上腺和胆囊分别补回多少目标、误分多少体素。
-- [4.7.4　归一化与差分](chapters/ch04_scale_specific.tex#L353) 先读表 4.6 的绝对值，再读表 4.7 的差值。[4.7.5](chapters/ch04_scale_specific.tex#L404) 固定门控输入，保留可学习的通道映射，结合图 4.4 看同一病例在两个种子下的差异。[4.7.6](chapters/ch04_scale_specific.tex#L452) 将单窗口计算量与整卷耗时放在一起分析。
+- [4.7.1　两组实验](chapters/ch04_scale_specific.tex#L201) 区分单种子的 12 例评估和两个种子共用的 6 例开发。八器官与五类小结构都含胆囊。[4.7.2](chapters/ch04_scale_specific.tex#L235) 比较五种配置。以残差系数恒为 1 的配置为参照，逐位置残差仍可学习。[4.7.3](chapters/ch04_scale_specific.tex#L271) 结合图 4.3 读病例 8 和 12 的右肾、脾脏，再看右肾上腺和胆囊分别补回多少目标、误分多少体素。
+- [4.7.4　归一化与差分](chapters/ch04_scale_specific.tex#L355) 先读表 4.6 的绝对值，再读表 4.7 的差值。[4.7.5](chapters/ch04_scale_specific.tex#L406) 比较同容量门控网络的当前窗口输入与固定均值输入。结合图 4.4 看同一病例在两个种子下的差异。[4.7.6](chapters/ch04_scale_specific.tex#L454) 将单窗口计算量与整卷耗时放在一起分析。
 
 ## 第三章阅读顺序
 
@@ -56,6 +56,6 @@
 
 **第三章**　[3.1 引言](chapters/ch03_vil_unet.tex#L3) · [3.2 ViL-UNet总体架构](chapters/ch03_vil_unet.tex#L13) · [3.3 三维局部特征编码](chapters/ch03_vil_unet.tex#L35) · [3.4 Vision-xLSTM全局上下文建模](chapters/ch03_vil_unet.tex#L43) · [3.4.1 三维特征序列化与多方向建模](chapters/ch03_vil_unet.tex#L47) · [3.4.2 ViL模块及长距离信息交互](chapters/ch03_vil_unet.tex#L72) · [3.5 解码与特征融合](chapters/ch03_vil_unet.tex#L103) · [3.6 实验与结果分析](chapters/ch03_vil_unet.tex#L124) · [3.6.1 数据集与实验设置](chapters/ch03_vil_unet.tex#L128) · [3.6.2 评价指标与对比方法](chapters/ch03_vil_unet.tex#L136) · [3.6.3 Synapse实验结果与分析](chapters/ch03_vil_unet.tex#L142) · [3.6.4 ACDC实验结果与分析](chapters/ch03_vil_unet.tex#L202) · [3.6.5 瓶颈模块数量与编码器卷积层数消融实验](chapters/ch03_vil_unet.tex#L232) · [3.6.6 模型复杂度与效率分析](chapters/ch03_vil_unet.tex#L278) · [3.6.7 可视化分析](chapters/ch03_vil_unet.tex#L310) · [3.7 本章小结](chapters/ch03_vil_unet.tex#L344)
 
-**第四章**　[4.1 引言](chapters/ch04_scale_specific.tex#L3) · [4.2 跨尺度结构建模的前置分析](chapters/ch04_scale_specific.tex#L15) · [4.3 尺度特异结构证据调制方法总体架构](chapters/ch04_scale_specific.tex#L67) · [4.4 尺度特异结构证据建模](chapters/ch04_scale_specific.tex#L99) · [4.5 独立尺度自适应调制](chapters/ch04_scale_specific.tex#L133) · [4.6 结构证据引导的解码增强](chapters/ch04_scale_specific.tex#L167) · [4.7 实验与结果分析](chapters/ch04_scale_specific.tex#L199) · [4.7.1 数据划分与评价指标](chapters/ch04_scale_specific.tex#L201) · [4.7.2 不同解码配置的整体表现](chapters/ch04_scale_specific.tex#L235) · [4.7.3 器官差异与漏分分析](chapters/ch04_scale_specific.tex#L271) · [4.7.4 归一化统计量与结构差分的影响](chapters/ch04_scale_specific.tex#L353) · [4.7.5 通道权重随输入变化的作用](chapters/ch04_scale_specific.tex#L404) · [4.7.6 模型复杂度与推理开销](chapters/ch04_scale_specific.tex#L452) · [4.8 本章小结](chapters/ch04_scale_specific.tex#L479)
+**第四章**　[4.1 引言](chapters/ch04_scale_specific.tex#L3) · [4.2 跨尺度结构建模的前置分析](chapters/ch04_scale_specific.tex#L15) · [4.3 尺度特异结构证据调制方法总体架构](chapters/ch04_scale_specific.tex#L67) · [4.4 尺度特异结构证据建模](chapters/ch04_scale_specific.tex#L99) · [4.5 独立尺度自适应调制](chapters/ch04_scale_specific.tex#L133) · [4.6 结构证据引导的解码增强](chapters/ch04_scale_specific.tex#L167) · [4.7 实验与结果分析](chapters/ch04_scale_specific.tex#L199) · [4.7.1 数据划分与评价指标](chapters/ch04_scale_specific.tex#L201) · [4.7.2 不同解码配置的整体表现](chapters/ch04_scale_specific.tex#L235) · [4.7.3 器官差异与漏分分析](chapters/ch04_scale_specific.tex#L271) · [4.7.4 归一化统计量与结构差分的影响](chapters/ch04_scale_specific.tex#L355) · [4.7.5 通道权重随输入变化的作用](chapters/ch04_scale_specific.tex#L406) · [4.7.6 模型复杂度与推理开销](chapters/ch04_scale_specific.tex#L454) · [4.8 本章小结](chapters/ch04_scale_specific.tex#L481)
 
-**第五章**　[5.1 全文工作总结](chapters/ch05_conclusion.tex#L3) · [5.2 主要研究结论](chapters/ch05_conclusion.tex#L18) · [5.3 局限性与展望](chapters/ch05_conclusion.tex#L47)
+**第五章**　[5.1 全文工作总结](chapters/ch05_conclusion.tex#L3) · [5.2 主要研究结论](chapters/ch05_conclusion.tex#L14) · [5.3 局限性与展望](chapters/ch05_conclusion.tex#L39)
